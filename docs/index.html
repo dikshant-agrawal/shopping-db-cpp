@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping List Pricer — Dikshant Agrawal</title>
+<meta name="description" content="A shop pricing engine written in C++ and compiled to WebAssembly, running entirely in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+	<div class="site-header__inner">
+		<span class="site-header__brand">Dikshant Agrawal</span>
+		<nav class="site-header__nav">
+			<a href="#" class="pill pill--active">Shopping List</a>
+			<a href="#" class="pill">Reversi</a>
+			<a href="#" class="pill">PID Controller</a>
+		</nav>
+	</div>
+</header>
+
+<main class="page">
+	<div class="page__intro">
+		<p class="eyebrow">C++17 &middot; compiled to WebAssembly</p>
+		<h1>Shopping list pricer</h1>
+		<p class="lede">Pick a shop, build a shopping list, then price it.
+		Every calculation below runs as compiled C++ inside your browser — nothing is sent to a server.</p>
+	</div>
+
+	<nav class="page-nav">
+		<a href="index.html" class="pill pill--active">Shop</a>
+		<a href="admin.html" class="pill">Admin</a>
+	</nav>
+
+	<section class="card">
+		<h2>Choose a shop</h2>
+		<label>Shop
+			<select id="shop-select"></select>
+		</label>
+		<p id="no-shops-notice" class="form-error" hidden>
+			No shops yet — visit the <a href="admin.html">admin page</a> to add one.
+		</p>
+	</section>
+
+	<section class="card">
+		<h2>Shopping list</h2>
+		<form id="item-form" class="stack">
+			<div class="field-row">
+				<label>Item name
+					<input type="text" id="item-name" placeholder="milk" required>
+				</label>
+				<label>Quantity
+					<input type="number" id="item-qty" step="any" min="0" placeholder="2.0" required>
+				</label>
+			</div>
+			<button type="submit" class="btn btn--accent">Add to list</button>
+		</form>
+		<ul id="item-list" class="entry-list">
+			<li class="entry-list__empty">List is empty.</li>
+		</ul>
+	</section>
+
+	<div class="calculate-row">
+		<button id="calculate-btn" class="btn btn--primary">Calculate total</button>
+	</div>
+
+	<section id="result" class="card result" hidden>
+		<h2>Result</h2>
+		<p class="result__total">Total: <span id="result-total" class="mono"></span></p>
+		<p id="result-unavailable" class="result__unavailable"></p>
+	</section>
+</main>
+
+<footer class="site-footer">
+	<p>Built with C++17, compiled to WebAssembly via Emscripten.
+	<a href="https://github.com/dikshant-agrawal/shopping-db-cpp">View source on GitHub</a></p>
+</footer>
+
+<script src="shopping.js"></script>
+<script src="catalog-store.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

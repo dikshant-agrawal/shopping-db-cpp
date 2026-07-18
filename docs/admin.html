@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Shopping List Pricer — Dikshant Agrawal</title>
+<meta name="description" content="Manage shops, products, and discounts for the shopping list pricer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+	<div class="site-header__inner">
+		<span class="site-header__brand">Dikshant Agrawal</span>
+		<nav class="site-header__nav">
+			<a href="#" class="pill pill--active">Shopping List</a>
+			<a href="#" class="pill">Reversi</a>
+			<a href="#" class="pill">PID Controller</a>
+		</nav>
+	</div>
+</header>
+
+<main class="page">
+	<div class="page__intro">
+		<p class="eyebrow">C++17 &middot; compiled to WebAssembly</p>
+		<h1>Manage shops &amp; products</h1>
+		<p class="lede">Everything you add here is saved in this browser and picked up automatically
+		on the <a href="index.html">shopper page</a>.</p>
+	</div>
+
+	<nav class="page-nav">
+		<a href="index.html" class="pill">Shop</a>
+		<a href="admin.html" class="pill pill--active">Admin</a>
+	</nav>
+
+	<div class="panels">
+		<section class="card">
+			<h2>Add a shop</h2>
+			<form id="shop-form" class="stack">
+				<label>Shop name
+					<input type="text" id="shop-name" placeholder="Foodie1" required>
+				</label>
+				<button type="submit" class="btn btn--accent">Add shop</button>
+			</form>
+			<p id="shop-error" class="form-error" hidden></p>
+		</section>
+
+		<section class="card">
+			<h2>Add a product</h2>
+			<form id="product-form" class="stack">
+				<label>Shop
+					<select id="product-shop" required></select>
+				</label>
+				<div class="field-row">
+					<label>Product name
+						<input type="text" id="product-name" placeholder="milk" required>
+					</label>
+					<label>Price per unit
+						<input type="number" id="product-price" step="any" min="0" placeholder="2.10" required>
+					</label>
+				</div>
+				<button type="submit" class="btn btn--accent">Add product</button>
+			</form>
+			<p id="product-error" class="form-error" hidden></p>
+		</section>
+	</div>
+
+	<section class="card discount-card">
+		<h2>Set a discount</h2>
+		<form id="discount-form" class="stack">
+			<div class="field-row">
+				<label>Shop
+					<select id="discount-shop" required></select>
+				</label>
+				<label>Product
+					<select id="discount-product" required></select>
+				</label>
+			</div>
+
+			<div class="discount-type">
+				<label class="radio-label">
+					<input type="radio" name="discount-type" value="fixed" checked> Fixed percentage
+				</label>
+				<label class="radio-label">
+					<input type="radio" name="discount-type" value="quantity"> Quantity tiers
+				</label>
+			</div>
+
+			<div id="fixed-fields" class="stack">
+				<label>Discount (%)
+					<input type="number" id="fixed-percent" step="any" min="0" max="99" placeholder="10">
+				</label>
+			</div>
+
+			<div id="quantity-fields" class="stack" hidden>
+				<div class="field-row">
+					<label>Quantity at least
+						<input type="number" id="tier-quantity" step="any" min="0" placeholder="10">
+					</label>
+					<label>Discount (%)
+						<input type="number" id="tier-percent" step="any" min="0" max="99" placeholder="5">
+					</label>
+					<button type="button" id="add-tier-btn" class="btn btn--accent">Add tier</button>
+				</div>
+				<ul id="tier-list" class="entry-list">
+					<li class="entry-list__empty">No tiers added yet.</li>
+				</ul>
+			</div>
+
+			<button type="submit" class="btn btn--accent">Save discount</button>
+		</form>
+		<p id="discount-error" class="form-error" hidden></p>
+	</section>
+
+	<section class="card">
+		<h2>Current catalog</h2>
+		<div class="catalog-grid">
+			<div>
+				<h3>Shops</h3>
+				<ul id="catalog-shops" class="entry-list"></ul>
+			</div>
+			<div>
+				<h3>Products</h3>
+				<ul id="catalog-products" class="entry-list"></ul>
+			</div>
+			<div>
+				<h3>Discounts</h3>
+				<ul id="catalog-discounts" class="entry-list"></ul>
+			</div>
+		</div>
+		<button id="reset-btn" class="btn btn--accent reset-btn">Reset all data</button>
+	</section>
+</main>
+
+<footer class="site-footer">
+	<p>Built with C++17, compiled to WebAssembly via Emscripten.
+	<a href="https://github.com/dikshant-agrawal/shopping-db-cpp">View source on GitHub</a></p>
+</footer>
+
+<script src="shopping.js"></script>
+<script src="catalog-store.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
